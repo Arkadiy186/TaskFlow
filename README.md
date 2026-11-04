@@ -1,5 +1,18 @@
 # TaskFlow
 
+## CI
+
+GitHub Actions запускает три независимые проверки при push и pull request: форматирование, анализ кода и тесты.
+
+Локальный запуск:
+
+```bash
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ruff format --check app alembic tests
+python -m ruff check app alembic tests
+python -m pytest -q
+```
+
 ## Запуск
 
 ```bash
