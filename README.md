@@ -13,6 +13,10 @@ python -m ruff check app alembic tests
 python -m pytest -q
 ```
 
+## Логирование
+
+Уровень логов задаётся переменной `LOG_LEVEL` в `.env` при запуске через Docker Compose. Доступны `DEBUG`, `INFO`, `WARNING`, `ERROR` и `CRITICAL`; по умолчанию используется `INFO`. Сообщения приложения выводятся в stderr контейнера.
+
 ## Запуск
 
 ```bash
