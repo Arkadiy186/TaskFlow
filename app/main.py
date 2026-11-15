@@ -31,6 +31,14 @@ app.include_router(labels.router)
 app.include_router(tasks.router)
 app.include_router(comments.router)
 
+
+@app.middleware("http")
+async def log_request(request: Request, call_next):
+    response = await call_next(request)
+    logger.info("HTTP %s %s %s", request.method, request.url.path, response.status_code)
+    return response
+
+
 MESSAGES = {
     "23505": "Запись с таким уникальным значением уже существует",
     "23503": "Нарушена связь между записями: указанная запись не существует "
